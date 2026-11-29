@@ -3,11 +3,14 @@ package org.example.componentes;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 
 public class CampoTextoValidado extends HBox {
 
     private final TextField campo;
     private final Label mensajeError;
+    private EventHandler<ActionEvent> onValidacion;
 
     public CampoTextoValidado() {
         campo = new TextField();
@@ -31,6 +34,10 @@ public class CampoTextoValidado extends HBox {
 
         mensajeError.setVisible(!valido);
         mensajeError.setManaged(!valido);
+
+        if (onValidacion != null) {
+            onValidacion.handle(new ActionEvent(this, this));
+        }
 
         return valido;
     }
@@ -79,5 +86,14 @@ public class CampoTextoValidado extends HBox {
      */
     public static boolean textoValido(String texto) {
         return texto != null && !texto.trim().isEmpty();
+    }
+
+    /**
+     * Establece el manejador que se ejecutará cuando se valide el campo.
+     *
+     * @param manejador código que recibirá el evento de validación.
+     */
+    public void setOnValidacion(EventHandler<ActionEvent> manejador) {
+        this.onValidacion = manejador;
     }
 }

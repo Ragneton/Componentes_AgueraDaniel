@@ -5,40 +5,40 @@ import javafx.scene.control.Slider;
 import javafx.scene.layout.VBox;
 
 /**
- * Componente visual para asignar una valoración a un evento,
- * entre 0 y 5.
+ * Componente visual que permite valorar un evento mediante un slider
+ * con valores del 1 al 10.
  */
 public class ValoracionEvento extends VBox {
 
     private final Slider slider;
-    private final Label etiquetaValoracion;
+    private final Label etiqueta;
 
     /**
-     * Crea el control de valoración con un valor inicial de 0.
+     * Crea el componente con una valoración inicial de 5 y un rango de 1 a 10.
      */
     public ValoracionEvento() {
-        slider = new Slider(0, 10, 0);
-        etiquetaValoracion = new Label("Valoración: 0");
+        slider = new Slider(1, 10, 5);
 
+        slider.setShowTickMarks(true);
+        slider.setShowTickLabels(true);
         slider.setMajorTickUnit(1);
         slider.setMinorTickCount(0);
         slider.setSnapToTicks(true);
-        slider.setShowTickMarks(true);
-        slider.setShowTickLabels(true);
+        slider.setPrefWidth(300);
 
-        // Actualiza la etiqueta cuando cambia el valor del slider.
+        etiqueta = new Label("Valoración: 5");
+
         slider.valueProperty().addListener((observable, valorAnterior, valorNuevo) -> {
-            int valor = (int) Math.round(valorNuevo.doubleValue());
-            etiquetaValoracion.setText("Valoración: " + valor);
+            etiqueta.setText("Valoración: " + Math.round(valorNuevo.doubleValue()));
         });
 
-        getChildren().addAll(slider, etiquetaValoracion);
+        getChildren().addAll(slider, etiqueta);
     }
 
     /**
-     * Devuelve la valoración actual, redondeada al entero más cercano.
+     * Devuelve la valoración actual como un número entero.
      *
-     * @return valoración entre 0 y 10.
+     * @return valoración entre 1 y 10
      */
     public int getValoracion() {
         return (int) Math.round(slider.getValue());
@@ -47,21 +47,21 @@ public class ValoracionEvento extends VBox {
     /**
      * Establece la valoración.
      *
-     * @param valor valoración entre 0 y 10.
-     * @throws IllegalArgumentException si el valor está fuera del rango.
+     * @param valor valoración entre 1 y 10
+     * @throws IllegalArgumentException si el valor está fuera del rango
      */
     public void setValoracion(int valor) {
-        if (valor < 0 || valor > 10) {
-            throw new IllegalArgumentException("La valoración debe estar entre 0 y 10");
+        if (valor < 1 || valor > 10) {
+            throw new IllegalArgumentException("La valoración debe estar entre 1 y 10");
         }
 
         slider.setValue(valor);
     }
 
     /**
-     * Devuelve el Slider interno para permitir configuraciones adicionales.
+     * Devuelve el slider interno.
      *
-     * @return Slider utilizado por el componente.
+     * @return slider del componente
      */
     public Slider getSlider() {
         return slider;

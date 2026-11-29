@@ -1,68 +1,59 @@
 package org.example.componentes;
 
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.VBox;
 
 /**
- * Componente visual que permite seleccionar una categoría.
- * Las categorías se pueden configurar desde el código.
+ * Componente visual que permite seleccionar una opción de una lista.
  */
 public class SelectorCategoria extends VBox {
 
     private final ComboBox<String> selector;
 
     /**
-     * Crea el selector con las categorías Música y Cultura.
+     * Crea el selector vacío.
      */
     public SelectorCategoria() {
         selector = new ComboBox<>();
-
-        ObservableList<String> categorias = FXCollections.observableArrayList(
-                "Música",
-                "Cultura"
-        );
-
-        selector.setItems(categorias);
-        selector.setPromptText("Selecciona una categoría");
+        selector.setPromptText("Selecciona una opción");
 
         getChildren().add(selector);
     }
 
     /**
-     * Devuelve la categoría seleccionada.
+     * Devuelve la opción seleccionada.
      *
-     * @return categoría seleccionada o null si no se ha elegido ninguna.
+     * @return opción seleccionada o null si no hay ninguna.
      */
     public String getCategoriaSeleccionada() {
         return selector.getValue();
     }
 
     /**
-     * Establece la categoría seleccionada.
+     * Selecciona una opción.
      *
-     * @param categoria categoría que se quiere seleccionar.
+     * @param categoria opción que se quiere seleccionar.
      */
     public void setCategoriaSeleccionada(String categoria) {
         selector.setValue(categoria);
     }
 
     /**
-     * Sustituye las categorías disponibles en el desplegable.
+     * Establece las opciones disponibles.
      *
-     * @param categorias nuevas categorías.
+     * @param categorias opciones que aparecerán en el desplegable.
      */
     public void setCategorias(String... categorias) {
-        selector.getItems().setAll(categorias);
+        selector.setItems(FXCollections.observableArrayList(categorias));
     }
 
     /**
-     * Devuelve el desplegable interno para permitir configuraciones adicionales.
+     * Establece el texto de ayuda del desplegable.
      *
-     * @return ComboBox utilizado por el componente.
+     * @param texto texto que se muestra cuando no hay selección.
      */
-    public ComboBox<String> getSelector() {
-        return selector;
+    public void setTextoAyuda(String texto) {
+        selector.setPromptText(texto);
     }
 }
